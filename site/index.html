@@ -4,9 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>测试自动推送✅ 自动部署</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      max-width: 720px; margin: 0 auto; padding: 48px 24px;
+      line-height: 1.7;
+    }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.1rem; margin-top: 2.5rem; }
+    .hint { color: #6b7280; font-size: 0.9rem; }
+    ol { list-style: none; padding-left: 0; }
+    li {
+      position: relative; padding: 0 0 1.4rem 1.75rem;
+      border-left: 2px solid #d1d5db; margin-left: 0.4rem;
+    }
+    li:last-child { border-left: none; padding-bottom: 0; }
+    li::before {
+      content: ""; position: absolute; left: -6px; top: 0.55em;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #16a34a;
+    }
+    .date { font-weight: 600; }
+    .event { display: block; color: #4b5563; }
+    @media (prefers-color-scheme: dark) {
+      li { border-color: #4b5563; }
+      .event { color: #9ca3af; }
+    }
+  </style>
 </head>
 <body>
   <h1>测试自动推送✅ 自动部署</h1>
-  <p>重测时间：2026-12-14 17:23:33</p>
+
+  <h2>项目时间线</h2>
+  <ol>
+    <li>
+      <span class="date">2026-12-14</span>
+      <span class="event">项目启动 🚀 —— 搭建自动化流程：本地提交 → 自动推送 → GitHub Actions → GitHub Pages</span>
+    </li>
+  </ol>
+
+  <p class="hint">本仓库 full-stack-project 为流程测试用途，非正式项目。</p>
 </body>
 </html>
