@@ -1,7 +1,8 @@
 # Git 自动提交与推送 · 操作说明
 
-> 工作区已初始化为 git 仓库（分支 `main`），自动推送脚本已就绪并经实测。
-> **现在唯一缺的是：一个 GitHub 远程地址。**
+> **本仓库是「流程测试」用途的临时沙箱，不是正式项目。**
+> 正式项目请另建仓库，并按 [docs/project-management.md](./docs/project-management.md) 的规范管理。
+> 本仓库只用于验证：自动提交 → 自动推送 → 自动部署 这条链路。
 
 ---
 
@@ -9,51 +10,27 @@
 
 | 项 | 状态 |
 |---|---|
-| git 仓库 | ✅ 已初始化（`main` 分支） |
-| git 身份 | ✅ 全局已配：`cym` / `1635276641@qq.com` |
-| 远程 origin | ❌ **未配置**（等你建仓库） |
-| 自动推送脚本 | ✅ `scripts/autopush.ps1`，已实测 |
-| 待提交文件 | 6 个（文档 + 脚本） |
+| git 仓库 | ✅ `main` 分支 |
+| git 身份 | ✅ `cym` / `1635276641@qq.com` |
+| 远程 origin | ✅ `https://github.com/chenlaoda2/full-stack-project.git` |
+| 自动推送脚本 | ✅ `scripts/autopush.ps1`，已端到端验证 |
+| 认证 | ✅ `credential.helper=store`，凭据在 `~/.git-credentials` |
+| TLS / 代理 | ✅ 本仓库 `http.sslBackend=openssl`、`http.proxy=127.0.0.1:7897` |
+| 已推送 | ✅ 4 个提交（`176182e` → `cdc02c1`） |
+
+> 注：仓库刚推送时 GitHub API 的 `size: 0` / `has_pages: false` 是缓存延迟，**内容确实已在远程**（已用 `/commits`、`/contents` 核实）。
 
 ---
 
-## 二、你要做的三件事
+## 二、当前已可用的流程
 
-### 第 1 步：在 GitHub 建空仓库
-
-1. 打开 https://github.com/new
-2. 填仓库名（建议 `fullstack-lab` 或你自己的名字）
-3. **重要：不要勾选** `Add a README file`、`.gitignore`、`license`
-   - 勾了会生成一个初始提交，导致首次推送冲突，必须额外处理
-4. 创建后复制 HTTPS 地址，形如：
-   `https://github.com/<你的用户名>/<仓库名>.git`
-
-### 第 2 步：配置认证（这是最容易卡住的一步）
-
-GitHub 从 2021 年起**不再接受账号密码**，必须用 Personal Access Token（PAT）。
-
-**创建 Token：**
-1. https://github.com/settings/tokens → **Generate new token (classic)**
-2. Expiration 建议 90 天
-3. 勾选 scope：`repo`（推送私有/公有仓库必需）
-4. 生成后**立刻复制**，页面关闭后看不到
-
-**让 git 记住它**（推荐，输一次永久生效）：
-```powershell
-git config --global credential.helper manager
 ```
-Windows 上会用 Git Credential Manager 弹窗登录浏览器，最省事。
-
-> 备选：`credential.helper store` 会明文存密码到 `~/.git-credentials`，**不推荐**，但可用。
-> 用 SSH 也行：生成密钥 → 上传到 GitHub → 用 `git@github.com:...` 地址。适合长期使用。
-
-### 第 3 步：告诉我仓库地址
-
-把地址发我，我执行：
-```powershell
-git remote add origin <你的地址>
+完成需求 → scripts/autopush.ps1 → 质量闸门 → commit → push
+                                              ↓
+                                      下拉扩展：push 后自动部署（Pages）
 ```
-然后用脚本做**首次推送**。
+
+认证已配好，**不需要再输 token**。首次推送时做过的三件事（建仓库、配认证、填地址）现已全部完成。
 
 ---
 

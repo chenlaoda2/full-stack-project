@@ -1,0 +1,64 @@
+# 自动部署测试页面到 GitHub Pages
+#
+# 这是「流程测试」仓库（full-stack-project）的部署配置，
+# 用于验证：push -> Actions -> Pages 这条链路是否可用。
+# 正式项目的部署 workflow 应当按 docs/project-management.md 另行编写，不要照搬本文件。
+#
+# 依据：https://docs.github.com/en/pages/.../using-custom-workflows-with-github-pages
+#   - configure-pages@v5     读取/启用 Pages 配置
+#   - upload-pages-artifact@v4  打包静态目录
+#   - deploy-pages@v4        发布
+#
+# 需要的一次性手动动作：Settings -> Pages -> Source 选 "GitHub Actions"。
+
+name: Deploy test page
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Verify site is reachable
+        run: |
+          url="${{ steps.deployment.outputs.page_url }}"
+          echo "Deployed to: $url"
+          for i in 1 2 3 4 5; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$url" || true)
+            echo "attempt $i: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "::error::Deployed page did not return 200"
+          exit 1
