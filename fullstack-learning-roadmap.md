@@ -47,6 +47,8 @@
 | [nocobase/nocobase](https://github.com/nocobase/nocobase) | 25.3k | 2026-12-14 | 「Agent 写代码、平台提供基座与治理」的方向。topics 里直接带 `agent-harness`、`dsh-plugin`、`deepseek-harness`，**和你现在用的 DSH 生态同源，可对照读** |
 
 > Agent 开发这一块，**别从框架源码开始**。正确顺序：先用 Dify 跑通一个 RAG + 工具调用 → 再读它的 DSL 与插件协议 → 最后才看 runtime。
+>
+> 📘 **详细方案已产出**：[docs/agent/agent-development-plan.md](docs/agent/agent-development-plan.md)（主文档）、[agent-architecture-dify.md](docs/agent/agent-architecture-dify.md)（Dify 架构解剖）、[agent-implementation.md](docs/agent/agent-implementation.md)（落地实施）
 
 ### 1.4 3D / 可视化（后期需求，先建索引）
 
