@@ -151,3 +151,14 @@
 ---
 
 *生成于 2026-12-15。补齐内容见 docs/agent/ 下的评测与治理文档（见 [agent-eval-and-governance.md](./agent-eval-and-governance.md)）。*
+
+---
+
+## 🔔 后续：第二份 JD（FDE / AI 解决方案专家）
+
+本页对应的是「AI 场景落地负责人」。**第二份 JD 要求更高**（私有化 GPU、知识库全流程、
+LangGraph/LlamaIndex/n8n、微调、企业系统集成、路线图与预算），补齐分析见：
+
+- [fde-role-gap.md](./fde-role-gap.md) —— 与第一份的差异总览与新增缺口
+- [knowledge-base-pipeline.md](./knowledge-base-pipeline.md) —— 知识库全流程（解析→切块→检索→溯源→评估）
+- [enterprise-agent-stack.md](./enterprise-agent-stack.md) —— 私有化 GPU 推理 / 框架 / 微调
